@@ -1,0 +1,30 @@
+package templates
+
+import "example.com/models"
+
+
+
+templ ChallengeCards(challenges []models.CardStruct) {
+    for _, challenge := range challenges {
+        <div>
+            <h2>{challenge.Name}</h2>
+            <p>{challenge.Desc}</p>
+        </div>
+    }
+}
+
+templ ChallengeSelect() {
+    <div hx-get="/challenge/list" hx-trigger="load" hx-swap="innerHTML">
+        <img src="/static/loading.gif" class="htmx-indicator" />
+    </div>
+}
+
+templ Dashboard() {
+    @Root() {
+        <div>
+            <h2>This is the dashbaord</h2>
+            <h3>User ID: { ctx.Value("user_id").(int) }</h3>
+            @ChallengeSelect()
+        </div>
+    }
+}

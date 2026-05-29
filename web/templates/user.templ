@@ -1,0 +1,74 @@
+package templates
+
+templ FormInput(typ string, name string, label string) {
+    <div class="form-input">
+        <label for={name}>{label}</label>
+        <input type={typ} name={name} placeholder="" />
+    </div>
+}
+
+templ Login() {
+    @Root() {cl
+        @LoginForm("")
+    }
+}
+
+templ LoginForm(err string) {
+    <div id="login-wrapper" class="w100 h60 flex col ai-center jc-center">
+        <form hx-post="/login" hx-push-url="true" hx-target="#login-wrapper" hx-swap="outerHTML">
+            <h3>Log In</h3>
+            <hr />
+            <p class="error">{err}</p>
+            @FormInput("username", "username", "Username")
+            @FormInput("password", "password", "Password")
+            <div>
+                <label for="remember">Remember Me</label>
+                <input type="checkbox" name="remember" />
+            </div>
+            <input class="button submit" type="submit" value="Log In" />
+        </form>
+    </div>
+}
+
+templ SignUp() {
+    @Root() {
+        <div class="w100 h60 flex col ai-center jc-center">
+            <form hx-post="/signup" hx-swap="outerHTML" hx-target="#signup-wrapper">
+                <h3>Sign Up</h3>
+                <hr />
+                <p style="text-align: center;">Please Enter The Following</p>
+                @SignUp_Username("")
+            </form>
+        </div>
+    }
+}
+
+templ SignUpWrapper(err string) {
+    <div id="signup-wrapper">
+        <p>{err}</p>
+        { children... }
+        <div>
+            <input class="button submit" type="submit" value="Next" />
+        </div>
+    </div>
+}
+
+templ SignUp_Username(err string) {
+    @SignUpWrapper(err) {
+        @FormInput("username", "username", "Username")
+    }
+}
+
+templ SignUp_Email(err string) {
+    @SignUpWrapper(err) {
+        @FormInput("email", "email", "Email")
+        @FormInput("email", "email_confirm", "Confirm Email")
+    }
+}
+
+templ SignUp_Password(err string) {
+    @SignUpWrapper(err) {
+        @FormInput("password", "password", "Password")
+        @FormInput("password", "password_confirm", "Confirm Password")
+    }
+}

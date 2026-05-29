@@ -1,0 +1,137 @@
+:root {
+    --green: #008b00;
+}
+
+body {
+    background-color: #111;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.w100 {
+    width: 100%;
+}
+
+.h100 { height: 100%; }
+.h80 { height: 80%; }
+.h60 { height: 60%; }
+
+.flex {
+    display: flex;
+}
+.col {
+    flex-direction: column;
+}
+.ai-center {
+    align-items: center;
+}
+.jc-center {
+    justify-content: center;
+}
+.jc-around { justify-content: space-around;}
+.jc-between { justify-content: space-between;}
+
+nav {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 0 3vw;
+    height: fit-content;
+}
+
+.button,
+nav > button {
+    background: none;
+    border: 1px solid var(--green);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    height: fit-content;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+nav > button > a {
+    text-decoration: none;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
+}
+
+.button:hover,
+nav > button:hover {
+    background-color: var(--green);
+    color: black;
+    transform: scale(1.15, 1.15);
+}
+
+form {
+    border: 2px solid white;
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: height 1s ease-in;
+}
+
+form > h3 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+}
+
+.form-input {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.form-input > label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(0, -50%);
+    background-color: #111;
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+    pointer-events: none;
+    color: #999;
+    font-size: 1rem;
+    transition: 0.2s;
+    
+}
+
+.form-input > input {
+    background: none;
+    font-size: 1.25rem;
+    color: white;
+    border: 1px solid white;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    transition: 0.2s;
+}
+
+.form-input > input:focus {
+    border: 1.5px solid white;
+}
+
+.form-input:has(input:focus) label,
+.form-input:has(input:not(:placeholder-shown)) label {
+    top: 0;
+
+}
+
+.back {
+    float: left;
+    padding: 0.5rem 2rem;
+}
+.submit {
+    float: right;
+    padding: 0.5rem 2rem;
+}
+
+hr {
+    margin: 1rem 0;
+}

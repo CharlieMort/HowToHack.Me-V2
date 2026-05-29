@@ -1,0 +1,45 @@
+package templates
+
+import (
+	"context"
+)
+
+func GetUserID(ctx context.Context) int {
+	if user, ok := ctx.Value("user_id").(int); ok {
+		return user
+	}
+	return -1
+}
+
+templ NavBar() {
+	if GetUserID(ctx) == -1 {
+		<nav>
+			<button><a href="/">Home</a></button>
+			<button><a href="/signup">Sign Up</a></button>
+			<button><a href="/login">Log In</a></button>
+		</nav>
+	} else {
+		<nav>
+			<button><a href="/">Home</a></button>
+			<button><a href="/dashboard">Dashboard</a></button>
+			<button><a hx-boost="true" hx-post="/logout">Log Out</a></button>
+		</nav>
+	}
+}
+
+templ Root() {
+	<html>
+		<head>
+			<title>How To Hack Me</title>
+			<link rel="stylesheet" href="/static/style.css">
+			<script src="https://cdn.jsdelivr.net/npm/htmx.org@next/dist/htmx.min.js"></script>
+		</head>
+		<body>
+            <div class="w100 flex jc-between ai-center">
+				<h1>How To Hack Me</h1>
+				@NavBar()
+			</div>
+			{ children... }
+		</body>
+	</html>
+}
